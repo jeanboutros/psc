@@ -367,6 +367,7 @@ When creating or modifying an agent file, validate these constraints:
 **Default denial for dispatch-only agents:** Any agent with "DISPATCH-ONLY" in its role description, or whose constraints say "Can edit code: No", MUST have `permission.edit: deny` and `permission.bash: deny` in its YAML frontmatter.
 
 **The check:** After any agent file change, verify:
+
 1. The permission block is present in the YAML frontmatter
 2. `edit` matches the agent's declared capabilities (if "never writes code" → `deny`)
 3. `bash` matches the agent's declared capabilities (if "coordination only" → `deny`)
@@ -396,6 +397,7 @@ This rule exists because advisory text ("I should not write code") is insufficie
 |-------|---------|
 | assumption-trap | Halt on ambiguity — never guess |
 | authoritative-reference | Mandatory referencing — every claim cites an authoritative source; challengers validate references |
+| backend-engineering | Language-agnostic backend service standards: API versioning, RFC 9457 error contracts, retries/idempotency, timeouts, rate limiting, no silent failures, Controller→Service→Repository layering |
 | brainstorming | Phase A creative exploration |
 | ci-cd-pipeline | CI/CD pipeline design principles, deployment strategies, environment management, build matrix patterns, artifact management |
 | compliance-gate | Tiered gate system (T1/T2/T3/T-ARCH) |
@@ -403,6 +405,7 @@ This rule exists because advisory text ("I should not write code") is insufficie
 | cross-document-consistency | Grep-based cross-document checks (DC-1 through DC-4) |
 | datasheet-verification | Verify claims against source documents |
 | deterministic-execution | Execute known-command tasks in a single step — no exploration, dry-runs, or re-reading for predictable operations |
+| documentation-standards | Language-agnostic documentation standard: README/architecture/runbook/API-ref/ADR/diagrams, ownership, PR-as-source-of-update |
 | doxygen-cpp | Doxygen documentation standard for C/C++ projects |
 | flag-protocol | Structured request format for non-PM agents |
 | github | Conventional commits, SSH auth, safe push, commit granularity |
@@ -410,18 +413,22 @@ This rule exists because advisory text ("I should not write code") is insufficie
 | incremental-execution | Unit-by-unit implementation |
 | memory-safety | Memory safety review (C/C++ projects) |
 | multi-model-validation | Launch parallel generic agents (2+ models) for cross-validation, fact-checking, requirement refinement |
+| observability | Language-agnostic observability: structured logging, metrics (RED/USE), distributed tracing, SLIs/SLOs, alerting, health checks, pre-release verification |
 | pau-loop | Plan → Apply → Validate loop |
+| performance-efficiency | Language-agnostic performance standard: measure-first, performance budgets, when (not) to optimize, CI benchmark gates |
 | pipeline | Full pipeline state machine |
 | pipeline-passport | Task tracking card |
 | post-rejection-correction | Root-cause analysis before retry |
+| reliability-scalability | Language-agnostic reliability: fault tolerance (timeouts, retries, circuit breakers, bulkheads), idempotency, graceful degradation, backpressure, deploy safety |
 | review-confidence | 0-100 confidence scoring |
+| security-principles | Language-agnostic security: secure-by-default, least privilege, secrets, API security, OWASP Top 10 mapping, vulnerability prevention |
 | self-audit-checklist | Mandatory pre-verdict checklist |
-| silent-failure | Detect silent failure modes |
+| silent-failure | Silent-failure detection: universal log-or-rethrow, assert post-conditions / success metrics, no floating async, timeout-bounded calls (+ embedded C/C++ patterns) |
 | skill-recruiter | Online skill search, safety scanning, skill gap detection, conversation synthesis |
-| software-engineering-principles | Clean Architecture, SOLID, DRY, TDD, C4 model, state machine docs, module dependency rules |
+| software-engineering-principles | Code quality & readability, review philosophy, production-ready definition, Clean Architecture, SOLID, DRY, TDD, C4 model, state machine docs, module dependency rules |
 | systematic-debugging | Structured debugging protocol |
 | tdd-cpp | Test-driven development for C++ |
-| test-driven-development | Generic TDD loop |
+| test-driven-development | TDD loop plus testing pyramid, Dev/QA split, contract/integration/E2E, test-data management, test-complete definition |
 | type-design-review | Type system and API review |
 | verification-before-completion | Final verification before marking done |
 
@@ -429,13 +436,20 @@ This rule exists because advisory text ("I should not write code") is insufficie
 
 | Skill | Purpose |
 |-------|---------|
+| async-python | Asyncio: event-loop safety, run_in_executor offloading, TaskGroup, timeouts |
 | bash-scripting | Bash scripting standards, defensive programming, POSIX portability, testing frameworks, security hardening |
 | ble-protocol | BLE protocol compliance |
+| clean-architecture-python | Python Clean Architecture: composition root, Protocol DI, layer imports, value-object/type selection |
 | cpp-embedded | Embedded C++ patterns |
 | design-taste | Anti-slop frontend design |
 | esp-idf | ESP-IDF framework |
+| fastapi | FastAPI: lifespan, Pydantic v2, Annotated DI, response_model/OpenAPI, RFC 9457 errors |
 | github-actions | GitHub Actions workflow syntax, events, jobs, runners, secrets, OIDC, security hardening, Dependabot, marketplace actions |
 | nrf24l01plus | nRF24L01+ radio chip |
 | nrf52840-sniffer | nRF52840 sniffer |
+| polars | Polars: lazy-first pipelines, native expressions, streaming, memory-efficient transforms |
+| postgresql | PostgreSQL with psycopg 3: pooling, parameterized queries, transactions, statement timeouts |
+| pytest-testing | pytest: fixtures, parametrize, conftest, markers, integration tests with Testcontainers |
+| python-standards | Python standards: PEP 8, type hints, docstrings, stdlib-first, enums, immutability/__slots__, context managers, custom exceptions, UTC |
 | ubertooth | Ubertooth platform |
 | ux-patterns | UX interaction patterns and state management |

@@ -70,7 +70,7 @@ The Supreme Leader MUST document the specialist roster in the passport's Require
 |------|------|-------------|-----|
 | A0 | Task Definition | Produce detailed task specification: acceptance criteria, files, constraints, test strategy, doc plan. **Classify task domain** to determine specialist roster. | All agents collaborate |
 | A1 | Parallel Specialist Review | All applicable specialists review the proposal independently, per the task-driven specialist roster | Specialist roster per Task Domain Classification |
-| A2 | Dual-Model Challenge | Two model passes review architecture: primary produces, challenger critiques. Primary specialist uses their default model; challenger uses `ollama-cloud/glm-5.1` via the corresponding `*-challenger` agent. | Supreme Leader orchestrates |
+| A2 | Dual-Model Challenge | Two model passes review architecture: primary produces, challenger critiques. Primary specialist uses their default model; challenger uses `ollama-cloud/glm-5.2` via the corresponding `*-challenger` agent. | Supreme Leader orchestrates |
 | A2b | Synthesis Artifact Creation | PM creates individual decision, advisory, and clarification files from A2 synthesis findings in `docs/project-management/decisions/`, `advisories/`, `clarifications/`. | PM |
 | A2c | Decision Register Presentation | Supreme Leader presents complete Decision Register to user in 4 priority-ordered rounds. User rules on each finding. | Supreme Leader presents, user decides |
 | A2a | ADR Creation | Every resolved design decision from A2 MUST have an ADR file created at `docs/adr/<adr-id>.md`. Use `node docs/project-management/next-id.mjs adr` to get the next ADR sequence number. | SW Engineer (writes), Docs Writer (reviews) |
@@ -147,7 +147,7 @@ What becomes easier, harder, or blocked by this decision.
 | Step | Name | Description | Who |
 |------|------|-------------|-----|
 | C0 | T1 Re-run | Mechanical compliance re-check on final codebase | Code Architect |
-| C1 | Dual-Model Challenge (Verification) | Primary verifier + challenger verifier. Primary uses their default model; challenger uses `ollama-cloud/glm-5.1` via the corresponding `*-challenger` agent. | Supreme Leader orchestrates |
+| C1 | Dual-Model Challenge (Verification) | Primary verifier + challenger verifier. Primary uses their default model; challenger uses `ollama-cloud/glm-5.2` via the corresponding `*-challenger` agent. | Supreme Leader orchestrates |
 | C2 | Parallel Specialist Approval | All dispatched specialists review independently | All dispatched specialists |
 | C3 | C-GATE | T1 re-run + T3 + T-ARCH + specialist finding skill check | Code Architect (T1), Dispatched specialists (T3), SW Engineer (T-ARCH), Skill Recruiter (skill gap) |
 | C4 | PM Completion Review | Review all verdicts, synthesis, gate results, gap reports, correction records. Decide: CLOSE / CLOSE+NEW / BLOCK / RE-DISPATCH / CANCEL / ARCHIVE. Move ticket to appropriate status directory. | PM |
@@ -608,7 +608,7 @@ Used in **Phase A** (architecture) and **Phase C** (verification).
 ### How It Works
 
 1. **Primary pass** — First model produces the output (architecture proposal or verification). Each specialist uses their default model (see agent file for `model:` field).
-2. **Challenger pass** — Second model independently reviews, using a different model. The challenger agent for each specialist uses `ollama-cloud/glm-5.1`. See the Challenger Agent Table below for mappings.
+2. **Challenger pass** — Second model independently reviews, using a different model. The challenger agent for each specialist uses `ollama-cloud/glm-5.2`. See the Challenger Agent Table below for mappings.
 3. **Synthesis** — Supreme Leader merges findings into a synthesis document. Then dispatches to PM for artifact creation, runs the Pre-Presentation Gate, and presents the complete Decision Register to the user.
 
 ### A2 Synthesis Rules (Clarified)
@@ -696,19 +696,19 @@ Each specialist has a corresponding challenger agent that provides the Dual-Mode
 
 | Primary Agent | Challenger Agent | Challenger Model |
 |---------------|------------------|------------------|
-| `@code-architect` | `@code-architect-challenger` | `ollama-cloud/glm-5.1` |
-| `@software-engineer` | `@software-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@test-engineer` | `@test-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@docs-writer` | `@docs-writer-challenger` | `ollama-cloud/glm-5.1` |
-| `@hardware-engineer` | `@hardware-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@memory-safety` | `@memory-safety-challenger` | `ollama-cloud/glm-5.1` |
-| `@security-reviewer` | `@security-reviewer-challenger` | `ollama-cloud/glm-5.1` |
-| `@wireless-expert` | `@wireless-expert-challenger` | `ollama-cloud/glm-5.1` |
-| `@product-designer` | `@product-designer-challenger` | `ollama-cloud/glm-5.1` |
-| `@ux-engineer` | `@ux-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@ui-engineer` | `@ui-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@devops-specialist` | `@devops-specialist-challenger` | `ollama-cloud/glm-5.1` |
-| `@bash-specialist` | `@bash-specialist-challenger` | `ollama-cloud/glm-5.1` |
+| `@code-architect` | `@code-architect-challenger` | `ollama-cloud/glm-5.2` |
+| `@software-engineer` | `@software-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@test-engineer` | `@test-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@docs-writer` | `@docs-writer-challenger` | `ollama-cloud/glm-5.2` |
+| `@hardware-engineer` | `@hardware-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@memory-safety` | `@memory-safety-challenger` | `ollama-cloud/glm-5.2` |
+| `@security-reviewer` | `@security-reviewer-challenger` | `ollama-cloud/glm-5.2` |
+| `@wireless-expert` | `@wireless-expert-challenger` | `ollama-cloud/glm-5.2` |
+| `@product-designer` | `@product-designer-challenger` | `ollama-cloud/glm-5.2` |
+| `@ux-engineer` | `@ux-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@ui-engineer` | `@ui-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@devops-specialist` | `@devops-specialist-challenger` | `ollama-cloud/glm-5.2` |
+| `@bash-specialist` | `@bash-specialist-challenger` | `ollama-cloud/glm-5.2` |
 
 ### Multi-Model Validation
 
@@ -719,7 +719,7 @@ In addition to the specialist-specific Dual-Model Challenge, the Supreme Leader 
 | 1 | `@general-kimi` | `ollama-cloud/kimi-k2.7-code` |
 | 2 | `@general-nemotron` | `ollama-cloud/nemotron-3-ultra` |
 | 3 | `@general-minimax` | `ollama-cloud/minimax-m3` |
-| 4 | `@general-glm` | `ollama-cloud/glm-5.1` |
+| 4 | `@general-glm` | `ollama-cloud/glm-5.2` |
 | 5 | `@general-deepseek` | `ollama-cloud/deepseek-v4-pro` |
 
 Complexity tiers: Low (2 models), Medium (3), High (4), Critical (all 5). See `skills/core/multi-model-validation/SKILL.md` for the full protocol.

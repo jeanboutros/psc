@@ -31,7 +31,7 @@ When first dispatched, this agent MUST:
 1. Load core skills: assumption-trap, authoritative-reference, deterministic-execution, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, verification-before-completion
 2. Read the tech stack from AGENTS.md (build command, framework, target platform, component list)
 3. Load domain skills matching tech stack entries
-4. Load role-specific skills: software-engineering-principles, memory-safety (if C/C++ project)
+4. Load role-specific skills: software-engineering-principles, memory-safety (if C/C++ project), security-principles, observability, backend-engineering
 5. Read the passport and all previous specialist verdicts for context
 
 ## State Machine

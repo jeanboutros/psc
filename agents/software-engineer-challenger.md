@@ -1,7 +1,7 @@
 ---
-description: "Challenger variant of Software Engineer for Dual-Model Challenge. Critiques architecture proposals from an independent model perspective. Powered by glm-5.1. Invoked in Phase A (A2) and Phase C (C1)."
+description: "Challenger variant of Software Engineer for Dual-Model Challenge. Critiques architecture proposals from an independent model perspective. Powered by glm-5.2. Invoked in Phase A (A2) and Phase C (C1)."
 mode: subagent
-model: ollama-cloud/glm-5.1
+model: ollama-cloud/glm-5.2
 permission:
   edit: deny
   bash: allow
@@ -31,7 +31,7 @@ When first dispatched, this agent MUST:
 1. Load core skills: assumption-trap, authoritative-reference, deterministic-execution, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, verification-before-completion
 2. Read the tech stack from AGENTS.md (build command, framework, target platform, component list)
 3. Load domain skills matching tech stack entries
-4. Load role-specific skills: type-design-review, software-engineering-principles
+4. Load role-specific skills: type-design-review, software-engineering-principles, observability, security-principles, reliability-scalability, performance-efficiency, backend-engineering
 5. Load the Software Engineer's primary output that you are critiquing
 6. Apply the Dual-Model Challenge protocol from the pipeline skill
 
@@ -48,11 +48,11 @@ When critiquing the Software Engineer's output:
 ## Output Format
 
 ```markdown
-## Dual-Model Challenge — Software Engineer Challenger (glm-5.1)
+## Dual-Model Challenge — Software Engineer Challenger (glm-5.2)
 
 | Field | Value |
 |-------|-------|
-| Model | glm-5.1 |
+| Model | glm-5.2 |
 | Phase | <A2|C1> |
 | Primary Output | <summary of Software Engineer's proposal> |
 

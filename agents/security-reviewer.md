@@ -30,7 +30,7 @@ When first dispatched, this agent MUST:
 1. Load core skills: assumption-trap, authoritative-reference, deterministic-execution, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, verification-before-completion
 2. Read the tech stack from AGENTS.md (build command, framework, target platform, component list)
 3. Load domain skills matching tech stack entries (e.g. if AGENTS.md lists an RTOS, load its skill; if it lists memory-safety concerns, note them)
-4. Load role-specific skills: silent-failure, memory-safety
+4. Load role-specific skills: silent-failure, memory-safety, security-principles, backend-engineering, observability
 
 ## State Machine
 Every dispatch carries a structured envelope:

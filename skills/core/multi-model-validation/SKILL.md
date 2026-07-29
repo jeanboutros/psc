@@ -32,7 +32,7 @@ When selecting models for validation, use this priority order. Higher-priority m
 | 1 | `ollama-cloud/kimi-k2.7-code` | `general-kimi` | Code reasoning, logical analysis, structured thinking |
 | 2 | `ollama-cloud/nemotron-3-ultra` | `general-nemotron` | Decision quality, comprehensive analysis, balanced reasoning |
 | 3 | `ollama-cloud/minimax-m3` | `general-minimax` | Code review, correctness checking, detail-oriented analysis |
-| 4 | `ollama-cloud/glm-5.1` | `general-glm` | Independent perspective, creative alternatives, challenge assumptions |
+| 4 | `ollama-cloud/glm-5.2` | `general-glm` | Independent perspective, creative alternatives, challenge assumptions |
 | 5 | `ollama-cloud/deepseek-v4-pro` | `general-deepseek` | General reasoning, consistency checking, broad knowledge |
 
 ## Complexity-Based Model Selection

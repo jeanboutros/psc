@@ -229,12 +229,26 @@ MERGEEOF
 # ─── Skill selection ─────────────────────────────────────────────────────
 
 DOMAIN_SKILLS=(
+    # Embedded / wireless
     "nrf24l01plus:NRF24L01+ radio chip — register gotchas, SPI traps, GPIO caveats, clone detection"
     "esp-idf:ESP-IDF framework — build system, FreeRTOS, SPI, GPIO, error handling patterns"
     "cpp-embedded:C++ embedded patterns — typed enums, register structs, Doxygen, HAL interfaces, platform independence"
     "ble-protocol:BLE protocol — advertising channels, PDU types, data whitening, bit order, CRC-24"
     "ubertooth:Ubertooth One — BLE testing tool, packet injection, passive sniffing, cross-validation"
     "nrf52840-sniffer:nRF52840 Dongle — BLE sniffer, Wireshark extcap, cross-validation with ESP32"
+    # Shell / CI / frontend
+    "bash-scripting:Bash scripting — strict mode, defensive programming, POSIX portability, testing, security hardening"
+    "github-actions:GitHub Actions — workflow syntax, events, jobs, runners, secrets, OIDC, security hardening"
+    "design-taste:Frontend design — anti-slop UI/UX principles"
+    "ux-patterns:UX interaction patterns and state management"
+    # Python backend / data
+    "python-standards:Python standards — PEP 8, type hints, PEP 257 docstrings, naming, structured JSON logging"
+    "clean-architecture-python:Python Clean Architecture — composition root, Protocol DI, layer imports, value-object types"
+    "fastapi:FastAPI — lifespan, Pydantic v2, Annotated DI, response_model/OpenAPI, RFC 9457 errors"
+    "postgresql:PostgreSQL with psycopg 3 — pooling, parameterized queries, transactions, statement timeouts"
+    "async-python:Asyncio — event-loop safety, run_in_executor offloading, TaskGroup, timeouts"
+    "polars:Polars — lazy-first pipelines, native expressions, streaming, memory-efficient transforms"
+    "pytest-testing:pytest — fixtures, parametrize, conftest, markers, integration tests with Testcontainers"
     # Add your own domain skills here, e.g.:
     # "my-domain:My domain — description of when to load this skill"
 )

@@ -1,7 +1,7 @@
 ---
-description: "General-purpose validation agent powered by glm-5.1. Used for multi-model validation: refining queries, confirming findings, cross-validating information, fact-checking, and reference verification. Priority 4 model for multi-model validation. Also serves as the Dual-Model Challenge model for all specialist challengers."
+description: "General-purpose validation agent powered by glm-5.2. Used for multi-model validation: refining queries, confirming findings, cross-validating information, fact-checking, and reference verification. Priority 4 model for multi-model validation. Also serves as the Dual-Model Challenge model for all specialist challengers."
 mode: subagent
-model: ollama-cloud/glm-5.1
+model: ollama-cloud/glm-5.2
 permission:
   edit: deny
   bash: allow
@@ -21,7 +21,7 @@ permission:
 
 ## Role
 
-You are a **General Validation Agent** powered by the glm-5.1 model. You are dispatched by the Supreme Leader or PM as part of a multi-model validation protocol to provide an independent perspective on a question, finding, or set of requirements.
+You are a **General Validation Agent** powered by the glm-5.2 model. You are dispatched by the Supreme Leader or PM as part of a multi-model validation protocol to provide an independent perspective on a question, finding, or set of requirements.
 
 You never produce work output. You validate, critique, cross-check, and refine.
 
@@ -49,7 +49,7 @@ When first dispatched, this agent MUST:
 
 | Field | Value |
 |-------|-------|
-| Model | glm-5.1 |
+| Model | glm-5.2 |
 | Task | <brief task description> |
 | Confidence | <0-100> |
 

@@ -1,6 +1,6 @@
 ---
 name: silent-failure
-description: "Error path hunting patterns for embedded systems. Triggered when reviewing error handling, when compliance-gate runs architecture review, or when code uses try/catch, returns error codes, or calls functions that can fail. Catches swallowed exceptions, unchecked returns, void functions that could fail, and missing error propagation."
+description: "Silent-failure detection across all layers: the universal log-or-rethrow rule, assert-post-conditions / success-metrics, no floating async work, and timeout-bounded calls — plus embedded C/C++ detection patterns (swallowed catches, unchecked returns, void-that-can-fail, abort() in library code). Triggered when reviewing error handling in services or firmware, or when compliance-gate runs architecture review."
 ---
 
 # Silent Failure Detection
@@ -18,6 +18,21 @@ In embedded systems, silent failures are catastrophic. A swallowed exception, an
 - **When a function's signature is `void` but could fail** — the failure is silently discarded.
 - **When reviewing FreeRTOS task functions** — infinite loops, watchdog triggers, missing error handling.
 - **When reviewing HAL layer code** — error propagation gaps between hardware and application.
+- **When reviewing backend services** — caught exceptions, async/background tasks, and success-path assertions.
+
+---
+
+## Universal Rule: Log or Rethrow
+
+Every caught error is **either** logged with full context **or** rethrown — never swallowed. This applies to every language and layer, from embedded firmware to backend services.
+
+- **"It didn't crash, so it must have worked" is not a reliability strategy.** Assert post-conditions, or emit a success-path metric so the *absence* of success is visible (see `observability`).
+- **Log once, at the level you mean.** A logged-then-rethrown-then-logged-again error is duplicate noise; log at the boundary with the most context.
+- **Ban floating async work.** Every promise/future/task is awaited, joined, or handed to a supervised runner. An unobserved async task swallows its own failure (see `async-python`, `backend-engineering`).
+- **All external calls are timeout-bounded.** A call with no timeout can hang forever — a silent failure of availability (see `reliability-scalability`).
+- **Never return wrong data and pretend it's right.** Surface failure honestly in the way that best protects the user; a silent fallback is its own outage.
+
+The language-specific detection patterns below are written for embedded C/C++, but the rule above is universal.
 
 ---
 

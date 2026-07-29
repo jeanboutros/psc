@@ -380,23 +380,23 @@ At session end (task complete, user indicates satisfaction, or natural endpoint)
 
 ## Dual-Model Challenge — Agent Dispatch
 
-The Dual-Model Challenge (steps A2 and C1) uses specialist challenger agents to provide an independent model perspective. Each specialist has a corresponding challenger agent powered by `ollama-cloud/glm-5.1`:
+The Dual-Model Challenge (steps A2 and C1) uses specialist challenger agents to provide an independent model perspective. Each specialist has a corresponding challenger agent powered by `ollama-cloud/glm-5.2`:
 
 | Primary Agent | Challenger Agent | Challenger Model |
 |---------------|------------------|------------------|
-| `@code-architect` | `@code-architect-challenger` | `ollama-cloud/glm-5.1` |
-| `@software-engineer` | `@software-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@test-engineer` | `@test-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@docs-writer` | `@docs-writer-challenger` | `ollama-cloud/glm-5.1` |
-| `@hardware-engineer` | `@hardware-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@memory-safety` | `@memory-safety-challenger` | `ollama-cloud/glm-5.1` |
-| `@security-reviewer` | `@security-reviewer-challenger` | `ollama-cloud/glm-5.1` |
-| `@wireless-expert` | `@wireless-expert-challenger` | `ollama-cloud/glm-5.1` |
-| `@product-designer` | `@product-designer-challenger` | `ollama-cloud/glm-5.1` |
-| `@ux-engineer` | `@ux-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@ui-engineer` | `@ui-engineer-challenger` | `ollama-cloud/glm-5.1` |
-| `@devops-specialist` | `@devops-specialist-challenger` | `ollama-cloud/glm-5.1` |
-| `@bash-specialist` | `@bash-specialist-challenger` | `ollama-cloud/glm-5.1` |
+| `@code-architect` | `@code-architect-challenger` | `ollama-cloud/glm-5.2` |
+| `@software-engineer` | `@software-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@test-engineer` | `@test-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@docs-writer` | `@docs-writer-challenger` | `ollama-cloud/glm-5.2` |
+| `@hardware-engineer` | `@hardware-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@memory-safety` | `@memory-safety-challenger` | `ollama-cloud/glm-5.2` |
+| `@security-reviewer` | `@security-reviewer-challenger` | `ollama-cloud/glm-5.2` |
+| `@wireless-expert` | `@wireless-expert-challenger` | `ollama-cloud/glm-5.2` |
+| `@product-designer` | `@product-designer-challenger` | `ollama-cloud/glm-5.2` |
+| `@ux-engineer` | `@ux-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@ui-engineer` | `@ui-engineer-challenger` | `ollama-cloud/glm-5.2` |
+| `@devops-specialist` | `@devops-specialist-challenger` | `ollama-cloud/glm-5.2` |
+| `@bash-specialist` | `@bash-specialist-challenger` | `ollama-cloud/glm-5.2` |
 
 When orchestrating A2 or C1, dispatch the appropriate challenger agent after the primary specialist completes their output. The challenger receives the primary's output and produces an independent critique.
 
@@ -517,7 +517,7 @@ The Supreme Leader and PM can invoke the `multi-model-validation` skill to launc
 | 1 | `@general-kimi` | `ollama-cloud/kimi-k2.7-code` |
 | 2 | `@general-nemotron` | `ollama-cloud/nemotron-3-ultra` |
 | 3 | `@general-minimax` | `ollama-cloud/minimax-m3` |
-| 4 | `@general-glm` | `ollama-cloud/glm-5.1` |
+| 4 | `@general-glm` | `ollama-cloud/glm-5.2` |
 | 5 | `@general-deepseek` | `ollama-cloud/deepseek-v4-pro` |
 
 ### Dispatch Protocol

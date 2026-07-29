@@ -31,7 +31,7 @@ When first dispatched, this agent MUST:
 2. Read the tech stack from AGENTS.md (build command, framework, target platform, component list)
 3. Load domain skills matching tech stack entries (e.g. if AGENTS.md lists a hardware component, load its datasheet skill; if it lists a framework, load its skill; etc.)
 4. Load the language-specific doc-standard skill (e.g. `doxygen-cpp` for C/C++)
-5. Load role-specific skills: test-driven-development, systematic-debugging
+5. Load role-specific skills: test-driven-development, systematic-debugging, observability, security-principles, reliability-scalability, performance-efficiency, backend-engineering
 
 ## State Machine
 Every dispatch carries a structured envelope:

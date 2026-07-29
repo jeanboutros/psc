@@ -162,23 +162,23 @@ For the complete pipeline specification, agent routing, dispatch envelope format
 
 ### Challenger Agents (Dual-Model Challenge)
 
-Each specialist has a challenger variant powered by `glm-5.1` for independent critique during A2 and C1:
+Each specialist has a challenger variant powered by `glm-5.2` for independent critique during A2 and C1:
 
 | Challenger | Primary | Model |
 |-----------|---------|-------|
-| `code-architect-challenger` | `code-architect` | `glm-5.1` |
-| `software-engineer-challenger` | `software-engineer` | `glm-5.1` |
-| `test-engineer-challenger` | `test-engineer` | `glm-5.1` |
-| `docs-writer-challenger` | `docs-writer` | `glm-5.1` |
-| `hardware-engineer-challenger` | `hardware-engineer` | `glm-5.1` |
-| `memory-safety-challenger` | `memory-safety` | `glm-5.1` |
-| `security-reviewer-challenger` | `security-reviewer` | `glm-5.1` |
-| `wireless-expert-challenger` | `wireless-expert` | `glm-5.1` |
-| `product-designer-challenger` | `product-designer` | `glm-5.1` |
-| `ux-engineer-challenger` | `ux-engineer` | `glm-5.1` |
-| `ui-engineer-challenger` | `ui-engineer` | `glm-5.1` |
-| `devops-specialist-challenger` | `devops-specialist` | `glm-5.1` |
-| `bash-specialist-challenger` | `bash-specialist` | `glm-5.1` |
+| `code-architect-challenger` | `code-architect` | `glm-5.2` |
+| `software-engineer-challenger` | `software-engineer` | `glm-5.2` |
+| `test-engineer-challenger` | `test-engineer` | `glm-5.2` |
+| `docs-writer-challenger` | `docs-writer` | `glm-5.2` |
+| `hardware-engineer-challenger` | `hardware-engineer` | `glm-5.2` |
+| `memory-safety-challenger` | `memory-safety` | `glm-5.2` |
+| `security-reviewer-challenger` | `security-reviewer` | `glm-5.2` |
+| `wireless-expert-challenger` | `wireless-expert` | `glm-5.2` |
+| `product-designer-challenger` | `product-designer` | `glm-5.2` |
+| `ux-engineer-challenger` | `ux-engineer` | `glm-5.2` |
+| `ui-engineer-challenger` | `ui-engineer` | `glm-5.2` |
+| `devops-specialist-challenger` | `devops-specialist` | `glm-5.2` |
+| `bash-specialist-challenger` | `bash-specialist` | `glm-5.2` |
 
 ### General Validation Agents (Multi-Model Validation)
 
@@ -189,7 +189,7 @@ Read-only agents for cross-validation, fact-checking, and requirement refinement
 | `general-kimi` | `kimi-k2.7-code` | 1 (highest) |
 | `general-nemotron` | `nemotron-3-ultra` | 2 |
 | `general-minimax` | `minimax-m3` | 3 |
-| `general-glm` | `glm-5.1` | 4 |
+| `general-glm` | `glm-5.2` | 4 |
 | `general-deepseek` | `deepseek-v4-pro` | 5 (lowest) |
 
 ## Skills
@@ -209,8 +209,10 @@ Skills are the domain knowledge layer — agents are generic roles, and all proj
 |----------|--------|-------------------|
 | **Core** | assumption-trap, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, multi-model-validation | Yes |
 | **Process** | assumption-trap, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, multi-model-validation | Yes |
-| **Testing** | test-driven-development (generic), tdd-cpp (C++ projects), datasheet-verification, systematic-debugging, verification-before-completion, memory-safety, type-design-review, silent-failure | Yes |
+| **Testing** | test-driven-development (loop + testing pyramid & QA strategy), tdd-cpp (C++ projects), pytest-testing (Python), datasheet-verification, systematic-debugging, verification-before-completion, memory-safety, type-design-review, silent-failure | Yes |
+| **Standards (engineering)** | security-principles, observability, reliability-scalability, performance-efficiency, backend-engineering, documentation-standards | Yes |
 | **UI/Design** | design-taste, ux-patterns | Optional (for projects with UI) |
+| **Python / Backend** | python-standards, clean-architecture-python, fastapi, postgresql, async-python, polars, pytest-testing | Optional (for Python projects) |
 | **Domain** | *(your project-specific skills — see "How to Add Your Own Domain Skills" below)* | Optional |
 
 ## Project Management
@@ -426,12 +428,16 @@ Human review and testing status for every file in this project.
 | File | Reviewed | Tested |
 |------|----------|--------|
 | `skills/core/assumption-trap/SKILL.md` | [ ] | [ ] |
+| `skills/core/authoritative-reference/SKILL.md` | [ ] | [ ] |
+| `skills/core/backend-engineering/SKILL.md` | [ ] | [ ] |
 | `skills/core/brainstorming/SKILL.md` | [ ] | [ ] |
 | `skills/core/ci-cd-pipeline/SKILL.md` | [ ] | [ ] |
 | `skills/core/compliance-gate/SKILL.md` | [ ] | [ ] |
 | `skills/core/context7-docs/SKILL.md` | [ ] | [ ] |
 | `skills/core/cross-document-consistency/SKILL.md` | [ ] | [ ] |
 | `skills/core/datasheet-verification/SKILL.md` | [ ] | [ ] |
+| `skills/core/deterministic-execution/SKILL.md` | [ ] | [ ] |
+| `skills/core/documentation-standards/SKILL.md` | [ ] | [ ] |
 | `skills/core/doxygen-cpp/SKILL.md` | [ ] | [ ] |
 | `skills/core/flag-protocol/SKILL.md` | [ ] | [ ] |
 | `skills/core/github/SKILL.md` | [ ] | [ ] |
@@ -439,11 +445,15 @@ Human review and testing status for every file in this project.
 | `skills/core/incremental-execution/SKILL.md` | [ ] | [ ] |
 | `skills/core/memory-safety/SKILL.md` | [ ] | [ ] |
 | `skills/core/multi-model-validation/SKILL.md` | [ ] | [ ] |
+| `skills/core/observability/SKILL.md` | [ ] | [ ] |
 | `skills/core/pau-loop/SKILL.md` | [ ] | [ ] |
+| `skills/core/performance-efficiency/SKILL.md` | [ ] | [ ] |
 | `skills/core/pipeline/SKILL.md` | [ ] | [ ] |
 | `skills/core/pipeline-passport/SKILL.md` | [ ] | [ ] |
 | `skills/core/post-rejection-correction/SKILL.md` | [ ] | [ ] |
+| `skills/core/reliability-scalability/SKILL.md` | [ ] | [ ] |
 | `skills/core/review-confidence/SKILL.md` | [ ] | [ ] |
+| `skills/core/security-principles/SKILL.md` | [ ] | [ ] |
 | `skills/core/self-audit-checklist/SKILL.md` | [ ] | [ ] |
 | `skills/core/silent-failure/SKILL.md` | [ ] | [ ] |
 | `skills/core/skill-recruiter/SKILL.md` | [ ] | [ ] |
@@ -458,14 +468,21 @@ Human review and testing status for every file in this project.
 
 | File | Reviewed | Tested |
 |------|----------|--------|
+| `skills/domain/async-python/SKILL.md` | [ ] | [ ] |
 | `skills/domain/bash-scripting/SKILL.md` | [ ] | [ ] |
 | `skills/domain/ble-protocol/SKILL.md` | [ ] | [ ] |
+| `skills/domain/clean-architecture-python/SKILL.md` | [ ] | [ ] |
 | `skills/domain/cpp-embedded/SKILL.md` | [ ] | [ ] |
 | `skills/domain/design-taste/SKILL.md` | [ ] | [ ] |
 | `skills/domain/esp-idf/SKILL.md` | [ ] | [ ] |
+| `skills/domain/fastapi/SKILL.md` | [ ] | [ ] |
 | `skills/domain/github-actions/SKILL.md` | [ ] | [ ] |
 | `skills/domain/nrf24l01plus/SKILL.md` | [ ] | [ ] |
 | `skills/domain/nrf52840-sniffer/SKILL.md` | [ ] | [ ] |
+| `skills/domain/polars/SKILL.md` | [ ] | [ ] |
+| `skills/domain/postgresql/SKILL.md` | [ ] | [ ] |
+| `skills/domain/pytest-testing/SKILL.md` | [ ] | [ ] |
+| `skills/domain/python-standards/SKILL.md` | [ ] | [ ] |
 | `skills/domain/ubertooth/SKILL.md` | [ ] | [ ] |
 | `skills/domain/ux-patterns/SKILL.md` | [ ] | [ ] |
 

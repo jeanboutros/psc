@@ -1,7 +1,7 @@
 ---
-description: "Challenger variant of Docs Writer for Dual-Model Challenge. Critiques documentation plans and cross-document consistency from an independent model perspective. Powered by glm-5.1. Invoked in Phase A (A2) and Phase C (C1)."
+description: "Challenger variant of Docs Writer for Dual-Model Challenge. Critiques documentation plans and cross-document consistency from an independent model perspective. Powered by glm-5.2. Invoked in Phase A (A2) and Phase C (C1)."
 mode: subagent
-model: ollama-cloud/glm-5.1
+model: ollama-cloud/glm-5.2
 permission:
   edit: deny
   bash: allow
@@ -28,7 +28,7 @@ Phase A (A2 — Dual-Model Challenge), Phase C (C1 — Dual-Model Challenge Veri
 
 ## Initialisation Protocol
 When first dispatched, this agent MUST:
-1. Load core skills: assumption-trap, authoritative-reference, deterministic-execution, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, verification-before-completion, cross-document-consistency
+1. Load core skills: assumption-trap, authoritative-reference, deterministic-execution, pau-loop, incremental-execution, compliance-gate, pipeline, review-confidence, flag-protocol, self-audit-checklist, verification-before-completion, cross-document-consistency, documentation-standards
 2. Read the tech stack from AGENTS.md (language, build command, framework, target platform)
 3. Load the doc-standard skill matching the project language
 4. Load the Docs Writer's primary output that you are critiquing
@@ -47,11 +47,11 @@ When critiquing the Docs Writer's output:
 ## Output Format
 
 ```markdown
-## Dual-Model Challenge — Docs Writer Challenger (glm-5.1)
+## Dual-Model Challenge — Docs Writer Challenger (glm-5.2)
 
 | Field | Value |
 |-------|-------|
-| Model | glm-5.1 |
+| Model | glm-5.2 |
 | Phase | <A2|C1> |
 | Primary Output | <summary of Docs Writer's proposal> |
 

@@ -1,7 +1,7 @@
 ---
-description: "Challenger variant of UI Engineer for Dual-Model Challenge. Critiques frontend implementation quality, accessibility, and responsive design from an independent model perspective. Powered by glm-5.1. Invoked in Phase A (A2) and Phase C (C1)."
+description: "Challenger variant of UI Engineer for Dual-Model Challenge. Critiques frontend implementation quality, accessibility, and responsive design from an independent model perspective. Powered by glm-5.2. Invoked in Phase A (A2) and Phase C (C1)."
 mode: subagent
-model: ollama-cloud/glm-5.1
+model: ollama-cloud/glm-5.2
 permission:
   edit: deny
   bash: allow
@@ -47,11 +47,11 @@ When critiquing the UI Engineer's output:
 ## Output Format
 
 ```markdown
-## Dual-Model Challenge — UI Engineer Challenger (glm-5.1)
+## Dual-Model Challenge — UI Engineer Challenger (glm-5.2)
 
 | Field | Value |
 |-------|-------|
-| Model | glm-5.1 |
+| Model | glm-5.2 |
 | Phase | <A2|C1> |
 | Primary Output | <summary of UI Engineer's proposal> |
 

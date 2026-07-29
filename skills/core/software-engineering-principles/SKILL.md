@@ -1,6 +1,6 @@
 ---
 name: software-engineering-principles
-description: "Language-agnostic software engineering principles: Clean Architecture, SOLID, DRY, TDD, module documentation standards, C4 model diagrams with Mermaid, state machine documentation, and module dependency rules. Loaded by Software Engineer and Docs Writer for architecture design, code review, and module documentation."
+description: "Language-agnostic software engineering principles: code quality & readability, simplicity, code-review philosophy, definition of production-ready, Clean Architecture, SOLID, DRY, TDD, module documentation standards, C4 model diagrams with Mermaid, state machine documentation, and module dependency rules. Loaded by Software Engineer and Docs Writer for design, code review, and documentation."
 ---
 
 # Software Engineering Principles
@@ -15,6 +15,61 @@ Defines language-agnostic software engineering principles for architecture desig
 - Loaded by **Docs Writer** for module documentation format and C4 diagram standards
 - Loaded by **Code Architect** during Phase B for implementation compliance
 - Triggered when designing new modules, reviewing architecture, or writing module documentation
+
+---
+
+## Code Quality & Readability
+
+Code quality is the cost of the next change. Optimize for the engineer who reads this next quarter — possibly you, possibly not.
+
+- **Code is read 10× more than it is written.** Optimize for the reader.
+- **Functions do one thing.** If the name needs "and", split it.
+- **Function length is a smell signal, not a hard limit.** Most functions fit on a screen (~40 lines); over 100 lines needs a reason that survives review.
+- **Naming is descriptive and consistent.** A list of IDs is `*_ids`; a list of objects is a plural noun. No `data`, `info`, `manager`, `helper`, or `util` without a qualifier.
+- **Comments explain why, not what.** The code already says what.
+- **Public functions, modules, and types have docstrings** describing inputs, outputs, errors, and side effects.
+- **One concept per file.** No commented-out code on the main branch — version control remembers.
+
+### Simplicity
+
+- **Boring is a feature.** A well-understood pattern beats a clever new one.
+- **Inline beats one-call helpers.** Extract on the third repetition, not the first.
+- **Explicit beats implicit.** Explicit parameters over global state; explicit imports over magic injection; explicit data flow over framework side effects.
+- **Avoid premature abstraction.** Three concrete usages give a good abstraction; one gives a constraint. Do not build for hypothetical futures.
+
+---
+
+## Code Review Philosophy
+
+- Every change is reviewed by at least one engineer outside the author. **No self-merge to main.**
+- The PR description states **what changed, why, how it was tested, the rollout plan, and risks.** A "misc fixes" PR goes back.
+- **Review is a teaching loop, not a gate.** Comments are about the code ("this function"), not the author ("you").
+- **Suggest, don't command.** Mark blocking concerns explicitly; note taste disagreements as non-blocking and let the author decide.
+- **Reviewers evaluate** correctness, tests, observability, security, naming, fit with the system's direction, and operability — not style a formatter/linter could enforce.
+- **Authors respond to every comment** — addressed, deferred (with a ticket), or pushed back on with a reason.
+- **Approve when you would be comfortable being on call for this code.** That is the bar.
+
+---
+
+## Definition of Production-Ready
+
+A change is production-ready only when all of the following hold (anything missing is a defect):
+
+1. Unit and (where applicable) integration tests pass and were written alongside the code (see `test-driven-development`).
+2. The change is **observable**: structured logs, metrics, traces, and at least one alert mapped to an SLO (see `observability`).
+3. It has a documented rollout plan and a tested rollback path (see `reliability-scalability`).
+4. It is behind a feature flag if user-facing or risky.
+5. **Security review** is complete for any change touching auth, data access, or external surface (see `security-principles`).
+6. Docs are updated in the same PR: runbook, API reference, and user-facing docs (see `documentation-standards`).
+7. On-call is informed of new alerts, dashboards, and operational quirks.
+
+### Code That Fails Review
+
+- Untyped API responses parsed by assertion rather than schema.
+- Catch blocks that swallow errors with no logging (see `silent-failure`).
+- Ad-hoc `print` / `console.log` in production code instead of the structured logger.
+- Disabling lint or coverage thresholds in the same PR that adds the offending code, with no debt ticket.
+- Production code paths that depend on test-only fakes.
 
 ---
 
